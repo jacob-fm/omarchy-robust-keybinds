@@ -3,8 +3,9 @@
   "id": "robust-keybinds.menu",
   "name": "Robust keybinds menu",
   "version": "1.0.0",
-  "author": "Omarchy",
-  "description": "Omarchy command menu with readline-style navigation (Ctrl+N / Ctrl+P)",
+  "author": "Jacob Feit Mann",
+  "license": "MIT",
+  "description": "Adds readline-style navigation (Ctrl+N / Ctrl+P) to Omarchy menu",
   "kinds": [
     "menu",
     "bar-widget"
