@@ -77,7 +77,13 @@ Item {
 
   // Shared application engine (entries, hidden filters, icons, launch,
   // removal), owned by the shell and also used by the standalone launcher.
-  readonly property var appLibrary: root.shell ? root.shell.appLibrary : null
+  //
+  // The host is supposed to inject this via shell.appLibrary, but for this
+  // clonedFrom plugin it comes back null (a confirmed host-side bug, not a
+  // caching issue -- see LocalAppLibrary.qml for details). Fall back to a
+  // bundled standalone copy so the Apps list keeps working either way; if
+  // upstream ever fixes the grant, the host's copy wins again automatically.
+  readonly property var appLibrary: (root.shell && root.shell.appLibrary) ? root.shell.appLibrary : localAppLibrary
   property bool deleteConfirmOpen: false
   property var deleteTarget: null
   onOpenedChanged: if (!opened) { deleteConfirmOpen = false; deleteTarget = null }
@@ -907,6 +913,12 @@ Item {
   PointerMoveGate {
     id: pointerGate
     referenceItem: card
+  }
+
+  // Fallback engine for when the host fails to inject shell.appLibrary --
+  // see the comment on the appLibrary property above and on this file.
+  LocalAppLibrary {
+    id: localAppLibrary
   }
 
   Connections {
